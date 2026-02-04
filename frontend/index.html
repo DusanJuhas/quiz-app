@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <title>Python Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Python Quiz</h1>
+
+    <section id="setup">
+      <div class="row">
+        <label for="studentInput">Tvoje jméno / e-mail:</label>
+        <input id="studentInput" type="text" placeholder="např. jana.novakova@example.com" />
+      </div>
+      <div class="row">
+        <label for="sectionSelect">Vyber sekci:</label>
+        <select id="sectionSelect"></select>
+      </div>
+      <button id="startBtn">Začít</button>
+    </section>
+
+    <section id="quiz" class="hidden">
+      <div id="questionText" class="question"></div>
+      <form id="answersForm"></form>
+
+      <div class="actions">
+        <button id="submitBtn" type="button">Odeslat odpověď</button>
+      </div>
+      <div id="feedback" class="feedback"></div>
+
+      <div class="actions">
+        <button id="nextBtn" class="hidden" type="button">Další otázka</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

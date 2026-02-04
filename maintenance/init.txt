@@ -1,0 +1,25 @@
+Instalace závislostí
+cd quiz-app/backend
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+Nastav konfiguraci
+cp .env.example .env
+# uprav DATABASE_URL a ADMIN_TOKEN v .env
+
+Spusť Flask API (port 5000)
+export FLASK_APP=backend.app
+# nebo: set FLASK_APP=backend.app (Windows PowerShell: $env:FLASK_APP="backend.app")
+flask run --debug --port 5000
+
+Importuj CSV
+curl -X POST "http://localhost:5000/api/import" \
+  -H "X-Admin-Token: change-me" \
+  -F "file=@../samples/questions.csv"
+
+Frontend
+Otevři quiz-app/frontend/index.html přímo v prohlížeči nebo spusť jednoduchý server:
+cd ../frontend
+python -m http.server 5173
+# a otevři http://localhost:5173
